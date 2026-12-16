@@ -29,7 +29,7 @@ const addToCart = async (req, res, next) => {
       return res.status(404).json({ message: 'Product not found' });
     }
 
-    // Check if the item is already in this user's cart
+    // Check if the item is already in this user cart
     const existingItem = await Cart.findOne({ userName: userName.trim(), productId });
 
     if (existingItem) {
